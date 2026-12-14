@@ -1,8 +1,10 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Ngay6_KTPMK22B.Models;
 
+[Authorize]
 public class ProductController : Controller
 {
     private readonly Ngay6_KTPMK22BContext _context;
@@ -37,6 +39,7 @@ public class ProductController : Controller
     }
 
     // GET: PRODUCTS/Create
+    [Authorize(Roles = "Admin")]
     public IActionResult Create()
     {
         return View();
@@ -47,6 +50,7 @@ public class ProductController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create([Bind("Id,Name,Price,Description")] Product product)
     {
         if (ModelState.IsValid)
@@ -59,6 +63,7 @@ public class ProductController : Controller
     }
 
     // GET: PRODUCTS/Edit/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -79,6 +84,7 @@ public class ProductController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Price,Description")] Product product)
     {
         if (id != product.Id)
@@ -110,6 +116,7 @@ public class ProductController : Controller
     }
 
     // GET: PRODUCTS/Delete/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -130,6 +137,7 @@ public class ProductController : Controller
     // POST: PRODUCTS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var product = await _context.Product.FindAsync(id);

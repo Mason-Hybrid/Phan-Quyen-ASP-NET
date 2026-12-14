@@ -1,9 +1,11 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Ngay6_KTPMK22B.Models;
 
+[Authorize]
 public class MovieController : Controller
 {
     private readonly Ngay6_KTPMK22BContext _context;
@@ -55,6 +57,7 @@ public class MovieController : Controller
     }
 
     // GET: MOVIES/Create
+    [Authorize(Roles = "Admin")]
     public IActionResult Create()
     {
         var genres = _context.Genre.ToList();
@@ -73,6 +76,7 @@ public class MovieController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create([Bind("Id,Title,ReleaseDate,Duration,GenreId,Genre")] Movie movie)
     {
         // Validate GenreId is not 0 (default/no selection)
@@ -111,6 +115,7 @@ public class MovieController : Controller
     }
 
     // GET: MOVIES/Edit/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -135,6 +140,7 @@ public class MovieController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id, [Bind("Id,Title,ReleaseDate,Duration,GenreId,Genre")] Movie movie)
     {
         if (id != movie.Id)
@@ -189,6 +195,7 @@ public class MovieController : Controller
     }
 
     // GET: MOVIES/Delete/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -210,6 +217,7 @@ public class MovieController : Controller
     // POST: MOVIES/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var movie = await _context.Movie.FindAsync(id);

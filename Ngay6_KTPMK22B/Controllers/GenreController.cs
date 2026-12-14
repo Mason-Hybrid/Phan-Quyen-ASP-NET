@@ -1,8 +1,10 @@
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Ngay6_KTPMK22B.Models;
 
+[Authorize]
 public class GenreController : Controller
 {
     private readonly Ngay6_KTPMK22BContext _context;
@@ -56,6 +58,7 @@ public class GenreController : Controller
     }
 
     // GET: GENRES/Create
+    [Authorize(Roles = "Admin")]
     public IActionResult Create()
     {
         return View();
@@ -66,6 +69,7 @@ public class GenreController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create([Bind("Id,Name")] Genre genre)
     {
         if (ModelState.IsValid)
@@ -78,6 +82,7 @@ public class GenreController : Controller
     }
 
     // GET: GENRES/Edit/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -98,6 +103,7 @@ public class GenreController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id, [Bind("Id,Name")] Genre genre)
     {
         if (id != genre.Id)
@@ -129,6 +135,7 @@ public class GenreController : Controller
     }
 
     // GET: GENRES/Delete/5
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -150,6 +157,7 @@ public class GenreController : Controller
     // POST: GENRES/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var genre = await _context.Genre.FindAsync(id);
